@@ -1,0 +1,45 @@
+BER Band Prediction — Summary of Results
+=============================================
+
+Sample size: 61,783 dwellings (3-band target: A-B, C-D, E-G)
+Train/test split: 49,426 / 12,357 (80/20, stratified, random_state=42)
+Number of features after one-hot encoding: 98
+
+Class distribution (full sample):
+BerBand
+C-D    31023
+E-G    28991
+A-B     1769
+
+Model performance (single 80/20 test split):
+                    accuracy  precision_macro  recall_macro  f1_macro  roc_auc_ovr
+model                                                                             
+XGBoost               0.8289           0.7860        0.6921    0.7250       0.9349
+RandomForest          0.8242           0.8203        0.6453    0.6842       0.9298
+LogisticRegression    0.7656           0.6305        0.7983    0.6540       0.9180
+
+Best model (by macro F1): XGBoost
+  Accuracy: 0.8289
+  Precision (macro): 0.7860
+  Recall (macro): 0.6921
+  F1 (macro): 0.7250
+  ROC-AUC (OvR macro): 0.9349
+
+Stratified 5-fold cross-validation (macro F1, mean +/- std):
+                    cv_f1_macro_mean  cv_f1_macro_std
+model                                                
+LogisticRegression            0.6554           0.0043
+RandomForest                  0.6810           0.0093
+XGBoost                       0.7167           0.0070
+
+Bootstrap 95% CI for macro F1 (1000 resamples), top 2 models:
+  XGBoost: mean=0.7253, 95% CI=[0.7062, 0.7422]
+  RandomForest: mean=0.6845, 95% CI=[0.6655, 0.7019]
+
+SHAP explainability computed on: XGBoost
+Top 5 features by mean |SHAP| value (across all 3 BER bands):
+  UValueWall: 1.4163
+  UValueWindow: 0.4975
+  GroundFloorArea(sq m): 0.4944
+  UValueRoof: 0.4412
+  UValueFloor: 0.2344
